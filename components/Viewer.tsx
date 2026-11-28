@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Curation, Reel } from "@/lib/types";
 import Feed from "@/components/Feed";
+import LinkMenu from "@/components/LinkMenu";
 
 const COLORS = ["#ff3d77", "#7b5cff", "#2dd4bf", "#f59e0b", "#38bdf8", "#fb7185", "#a3e635", "#c084fc"];
 const colorFor = (n: string) => {
@@ -234,6 +235,7 @@ export default function Viewer({
 
   return (
     <div className="app">
+      <LinkMenu />
       <header>
         <span className="brand">🎬 {title}</span>
         <span className="counts">
@@ -396,6 +398,7 @@ export default function Viewer({
               <div
                 key={r.code}
                 className={`card ${selected === r.code ? "sel" : ""} ${isHid ? "hid" : ""}`}
+                data-link={r.source_url}
                 onClick={() => setSelected(r.code)}
               >
                 {r.thumb_url ? <img loading="lazy" src={r.thumb_url} alt="" /> : <div className="ph">{r.code}</div>}
@@ -456,7 +459,7 @@ export default function Viewer({
               <button onClick={() => setSelected(null)} aria-label="fechar">×</button>
             </div>
             {current.photos?.length && !current.video_url ? (
-              <div className="dvideo">
+              <div className="dvideo" data-link={current.source_url}>
                 <div className="gal">
                   <img src={current.photos[Math.min(photoIdx, current.photos.length - 1)]} alt="" />
                   {current.photos.length > 1 && (
@@ -484,7 +487,7 @@ export default function Viewer({
               </div>
             ) : (
               <>
-                <div className="dvideo">
+                <div className="dvideo" data-link={current.source_url}>
                   <video
                     key={current.code}
                     ref={videoRef}
@@ -656,6 +659,7 @@ export default function Viewer({
                           <button
                             key={r.code}
                             className="rel"
+                            data-link={r.source_url}
                             onClick={() => setSelected(r.code)}
                             title={fmtDate(r.date_ts)}
                           >
